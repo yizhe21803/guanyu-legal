@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff1d6">
+<title>你家冰箱是哪一型？</title>
+<meta name="description" content="6 道题，测出你家冰箱的人格。What type is your fridge? 6 questions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="你家冰箱是哪一型？ What type is your fridge?">
+<meta property="og:description" content="6 道题，拉开门看结果。6 questions, then open the door.">
+<meta property="og:url" content="https://yizhe21803.github.io/guanyu-legal/myfridge/type/">
+<meta property="og:image" content="https://yizhe21803.github.io/guanyu-legal/myfridge/type/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" as="image" href="img/door.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="result" hidden>
+  <header class="r-head">
+    <p class="r-kicker"><span id="r-mine"></span><span id="r-number"></span></p>
+    <h1 id="r-title" tabindex="-1"></h1>
+    <p class="r-line" id="r-line"></p>
+  </header>
+  <canvas id="scene" role="img"></canvas>
+  <div class="r-body">
+    <p id="r-text"></p>
+    <section class="pair" id="r-friend" hidden><h2></h2><p></p></section>
+    <section class="pair" id="r-match"><h2></h2><p><strong></strong><span></span></p></section>
+    <div class="actions">
+      <button class="primary" id="save" type="button"></button>
+      <button class="secondary" id="send" type="button"></button>
+    </div>
+    <section class="app">
+      <img src="img/icon.png" width="60" height="60" alt="">
+      <div>
+        <h2 id="app-name"></h2>
+        <p id="app-pitch"></p>
+        <a id="app-link" rel="noopener"></a>
+        <p class="note" id="app-note"></p>
+      </div>
+    </section>
+    <button class="again" id="again" type="button"></button>
+  </div>
+</main>
+
+<div id="stage">
+  <div id="door" data-step="start">
+    <nav class="langs" id="langs" aria-label="Language">
+      <button type="button" data-lang="zh-Hans" lang="zh-Hans">简</button>
+      <button type="button" data-lang="zh-Hant" lang="zh-Hant">繁</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+    </nav>
+    <button class="back" id="back" type="button"></button>
+    <div id="magnets" aria-hidden="true"></div>
+    <img class="handle" src="img/handle.webp" width="251" height="69" alt="">
+    <section class="start" id="start-panel">
+      <p class="invite" id="invite" hidden></p>
+      <h1 id="heading"></h1>
+      <p id="intro"></p>
+      <button class="primary" id="start" type="button"></button>
+    </section>
+    <section class="quiz" id="quiz-panel" hidden>
+      <p class="count" id="count"></p>
+      <h2 id="question" tabindex="-1"></h2>
+      <div class="notes" id="notes"></div>
+    </section>
+    <section class="ready" id="ready-panel" hidden>
+      <h2 id="ready" tabindex="-1"></h2>
+      <button class="primary" id="pull" type="button"></button>
+    </section>
+  </div>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head"><h2 id="sheet-title" tabindex="-1" autofocus></h2><button type="button" id="sheet-close"></button></div>
+  <img id="card" alt="">
+  <p id="sheet-hint"></p>
+  <div class="actions">
+    <button class="primary" id="share-image" type="button"></button>
+    <a class="secondary" id="download" download="fridge-type.jpg"></a>
+  </div>
+</dialog>
+<p id="toast" role="status"></p>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
