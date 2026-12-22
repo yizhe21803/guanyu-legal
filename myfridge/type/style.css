@@ -2,12 +2,13 @@
   color-scheme:light;
   --ink:#212639;--muted:#5d6172;--paper:#fcfaf5;--navy:#1b2454;
   --accent:#b8570f;--wash:#fff1d6;
-  --round:ui-rounded,"SF Pro Rounded","PingFang SC","PingFang TC","Noto Sans CJK SC",system-ui,sans-serif;
-  --text:-apple-system,"PingFang SC","PingFang TC","Noto Sans CJK SC",system-ui,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded","PingFang SC","PingFang TC","Hiragino Sans","Apple SD Gothic Neo","Noto Sans CJK SC",system-ui,sans-serif;
+  --text:-apple-system,"PingFang SC","PingFang TC","Hiragino Sans","Apple SD Gothic Neo","Noto Sans CJK SC",system-ui,sans-serif;
   --swing:cubic-bezier(.55,.05,.25,1);--settle:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+html:lang(ko){word-break:keep-all}
 html{background:var(--wash);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.55 var(--text);overflow-x:hidden}
 body.shut{overflow:hidden}

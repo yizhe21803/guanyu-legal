@@ -30,7 +30,8 @@
       if (!tag) continue;
       if (COPY[tag]) return tag;
       if (/^zh/i.test(tag)) return /hant|tw|hk|mo/i.test(tag) ? "zh-Hant" : "zh-Hans";
-      if (/^en/i.test(tag)) return "en";
+      const short = tag.slice(0, 2).toLowerCase();
+      if (COPY[short]) return short;
     }
     return "en";
   }
@@ -133,7 +134,7 @@
   /** 中文只在逗号后换行，避免把词切开。 */
   function phrases(label) {
     const box = document.createElement("span");
-    box.append(...label.split(/(?<=，)/).map((part) => {
+    box.append(...label.split(/(?<=[，。])/).map((part) => {
       const piece = document.createElement("span");
       piece.className = "phrase";
       piece.textContent = part;
@@ -168,7 +169,7 @@
     step("ready");
     [...$("magnets").children].forEach((image, i) => place(image, READY[i], 82));
     $("ready").focus({ preventScroll: true });
-    loadScene(type);
+    loadScene(type).catch(() => {});
   }
 
   function goBack() {
@@ -210,12 +211,19 @@
   };
 
   const images = {};
+  // 网络不稳时自动再试两次，仍失败才算失败
   function load(path) {
     return (images[path] ||= new Promise((resolve, reject) => {
-      const image = new Image();
-      image.onload = () => resolve(image);
-      image.onerror = () => { delete images[path]; reject(new Error(path)); };
-      image.src = `img/${path}`;
+      const attempt = (left) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => {
+          if (left) return setTimeout(attempt, 600 * (3 - left), left - 1);
+          delete images[path]; reject(new Error(path));
+        };
+        image.src = `img/${path}`;
+      };
+      attempt(2);
     }));
   }
   const parse = (row) => row.split(" ").filter(Boolean).map((item) => { const [food, height] = item.split(":"); return { food, height: +height }; });
